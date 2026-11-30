@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}*{box-sizing:border-box}</style>
+<title>젊은공간 브랜드 블로그 11월 리포트</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Gothic+A1:wght@800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: single report column — summary strip, then per-post rank ledger, then follow-up notes */
+:root{
+  --bg:#f5f6f2; --panel:#ffffff; --ink:#1d2a26; --muted:#5f6d68; --line:#dfe3dc;
+  --accent:#1f6f5c; --accent-soft:#e3f0eb; --gold:#b9821a; --gold-soft:#fbf0d9;
+  --hostel:#3b5ea8; --hostel-soft:#e6ecf8;
+  --f-display:"Gothic A1","IBM Plex Sans KR","Malgun Gothic",sans-serif;
+  --f-body:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --f-num:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131917; --panel:#1b2320; --ink:#e6ece9; --muted:#9aa9a3; --line:#2c3833;
+  --accent:#5cc4a6; --accent-soft:#1d3a31; --gold:#f0c060; --gold-soft:#3a2f17;
+  --hostel:#8fb0f0; --hostel-soft:#1f2a42; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131917; --panel:#1b2320; --ink:#e6ece9; --muted:#9aa9a3; --line:#2c3833;
+  --accent:#5cc4a6; --accent-soft:#1d3a31; --gold:#f0c060; --gold-soft:#3a2f17;
+  --hostel:#8fb0f0; --hostel-soft:#1f2a42; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding-inline:16px;padding-block:36px 56px;display:grid;gap:34px}
+header{display:grid;gap:8px}
+.eyebrow{font-size:12.5px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,5vw,36px);line-height:1.25;margin:0;text-wrap:balance;letter-spacing:-.02em}
+.meta{color:var(--muted);font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:2px}
+.stat b{font-family:var(--f-num);font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.gold b{color:var(--gold)}
+h2{font-family:var(--f-display);font-weight:800;font-size:20px;margin:0;letter-spacing:-.01em;text-wrap:balance}
+section{display:grid;gap:14px}
+.lead{margin:0;color:var(--muted);max-width:65ch}
+.ledger{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.post{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px 18px;border-top:1px solid var(--line)}
+.post:first-child{border-top:0}
+.date{font-family:var(--f-num);font-weight:700;font-size:14px;color:var(--muted);padding-top:2px}
+.body{min-width:0;display:grid;gap:8px}
+.ttl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:baseline}
+.ttl a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.ttl a:hover,.ttl a:focus-visible{border-color:var(--accent);outline:none}
+.cat{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.cat.h{background:var(--hostel-soft);color:var(--hostel)}
+.kws{display:flex;flex-wrap:wrap;gap:6px}
+.kw{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:4px 10px 4px 4px;font-size:13.5px}
+.r{font-family:var(--f-num);font-weight:700;font-size:12.5px;min-width:30px;text-align:center;padding:2px 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums}
+.kw.first{border-color:var(--gold);background:var(--gold-soft)}
+.kw.first .r{background:var(--gold);color:var(--panel)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.box h3{margin:0;font-size:15.5px}
+.box ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.box li b{font-family:var(--f-num);color:var(--accent)}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+</style>
+
+<style>
+.post.wc{grid-template-columns:64px 1fr 140px}
+.post.wc .body{align-content:start}
+.post.wc .kws{align-items:center}
+.cap{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:start;background:var(--bg)}
+.cap img{display:block;width:100%;height:auto}
+.sub{font-size:12.5px;color:var(--muted)}
+.ai{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--hostel-soft);color:var(--hostel)}
+@media(max-width:640px){.post.wc{grid-template-columns:52px 1fr}.post.wc .cap{grid-column:2;max-width:240px}}
+.links{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14px}
+.links a{color:var(--ink)}
+.links .d{font-family:var(--f-num);color:var(--muted);font-size:12.5px;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">YOUNGPLACE3033 · 2026년 11월 발행분</div>
+    <h1>젊은공간 브랜드 블로그 11월 리포트</h1>
+    <div class="meta">네이버 모바일 통합검색 기준 · 2026.11.30 측정 · 글마다 키워드 검색 화면 캡처(빨간 박스가 젊은공간 글)</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>16</b><span>11월 발행 글</span></div>
+    <div class="stat"><b>16</b><span>검색 1페이지 노출 글</span></div>
+    <div class="stat"><b>9</b><span>AI 브리핑 노출 글</span></div>
+    <div class="stat gold"><b>5</b><span>1위 · AI 브리핑 첫 번째</span></div>
+  </div>
+
+  <section>
+    <h2>글별 노출 순위와 캡처</h2>
+    <p class="lead">글마다 대표 키워드를 모바일 통합검색에서 검색한 결과입니다. 금색은 1위(또는 AI 브리핑 첫 번째)입니다. 순위는 광고·쇼핑·플레이스를 뺀 블로그·카페 글 순서입니다. 제목을 누르면 글로, 캡처를 누르면 큰 화면으로 이동합니다.</p>
+    <div class="ledger">
+      <div class="post wc"><div class="date">11/27</div><div class="body">
+        <div class="ttl"><span class="cat">고시원</span><a href="https://blog.naver.com/youngplace3033/224469506535" target="_blank" rel="noopener">고시원평수, 한 층 몇 평이면 방이 몇 개 나올까 | 151평 넘으면 생기는 일</a></div>
+        <div class="kws"><span class="kw"><span class="r">2위</span>고시원평수</span></div>
+        <div class="sub">메인키워드 그대로 노출</div></div>
+        <a class="cap" href="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%ED%8F%89%EC%88%98_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_2%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%ED%8F%89%EC%88%98_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_2%EC%9C%84.jpg" alt="고시원평수 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/25</div><div class="body">
+        <div class="ttl"><span class="cat">고시원</span><a href="https://blog.naver.com/youngplace3033/224469503785" target="_blank" rel="noopener">직장인부업, 고시원으로 시작하면 회사·세금·건보료에서 생기는 일 | 연 2천만 원 기준</a></div>
+        <div class="kws"><span class="kw"><span class="r">2위</span>고시원부업</span></div>
+        <div class="sub">메인키워드 직장인부업 · 세부 키워드로 노출 중</div></div>
+        <a class="cap" href="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%EB%B6%80%EC%97%85_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_2%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%EB%B6%80%EC%97%85_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_2%EC%9C%84.jpg" alt="고시원부업 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/23</div><div class="body">
+        <div class="ttl"><span class="cat h">호스텔</span><a href="https://blog.naver.com/youngplace3033/224469501757" target="_blank" rel="noopener">호스텔창업조건, 학교 옆 건물이면 생기는 일 | 50m·200m·도로 8m</a></div>
+        <div class="kws"><span class="kw"><span class="r">5위</span>교육환경보호구역 호스텔</span></div>
+        <div class="sub">메인키워드 호스텔창업조건도 1페이지 15위 · 세부 키워드는 더 위에 노출</div></div>
+        <a class="cap" href="images/%EA%B5%90%EC%9C%A1%ED%99%98%EA%B2%BD%EB%B3%B4%ED%98%B8%EA%B5%AC%EC%97%AD%ED%98%B8%EC%8A%A4%ED%85%94_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_5%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%EA%B5%90%EC%9C%A1%ED%99%98%EA%B2%BD%EB%B3%B4%ED%98%B8%EA%B5%AC%EC%97%AD%ED%98%B8%EC%8A%A4%ED%85%94_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_5%EC%9C%84.jpg" alt="교육환경보호구역 호스텔 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/21</div><div class="body">
+        <div class="ttl"><span class="cat h">호스텔</span><a href="https://blog.naver.com/youngplace3033/224469500539" target="_blank" rel="noopener">호스텔운영, 사람 없이 돌리면 남는 일 4가지 | 무인이라도 비울 수 없는 자리</a></div>
+        <div class="kws"><span class="kw"><span class="r">5위</span>무인호스텔</span></div>
+        <div class="sub">메인키워드 호스텔운영도 1페이지 10위 · 세부 키워드는 더 위에 노출</div></div>
+        <a class="cap" href="images/%EB%AC%B4%EC%9D%B8%ED%98%B8%EC%8A%A4%ED%85%94_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_5%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%EB%AC%B4%EC%9D%B8%ED%98%B8%EC%8A%A4%ED%85%94_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_5%EC%9C%84.jpg" alt="무인호스텔 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/19</div><div class="body">
+        <div class="ttl"><span class="cat h">호스텔</span><a href="https://blog.naver.com/youngplace3033/224469496180" target="_blank" rel="noopener">호스텔창업, 지금 시작해도 늦지 않았을까 | 2026년 수요와 경쟁</a></div>
+        <div class="kws"><span class="kw"><span class="r">3위</span>호스텔창업전망</span> <span class="ai">AI 브리핑에도 인용</span></div>
+        <div class="sub">메인키워드 호스텔창업 · 세부 키워드로 노출 중</div></div>
+        <a class="cap" href="images/%ED%98%B8%EC%8A%A4%ED%85%94%EC%B0%BD%EC%97%85%EC%A0%84%EB%A7%9D_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_3%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%ED%98%B8%EC%8A%A4%ED%85%94%EC%B0%BD%EC%97%85%EC%A0%84%EB%A7%9D_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_3%EC%9C%84.jpg" alt="호스텔창업전망 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/18</div><div class="body">
+        <div class="ttl"><span class="cat h">생숙</span><a href="https://blog.naver.com/youngplace3033/224469244920" target="_blank" rel="noopener">생활형숙박시설, 객실 1개 소유자가 놓치는 합법 운영 3가지 | 2026년에 바뀐 것</a></div>
+        <div class="kws"><span class="kw"><span class="r">2위</span>생숙 객실 1개</span></div>
+        <div class="sub">메인키워드 생활형숙박시설도 1페이지 12위 · 세부 키워드는 더 위에 노출</div></div>
+        <a class="cap" href="images/%EC%83%9D%EC%88%99%EA%B0%9D%EC%8B%A41%EA%B0%9C_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_2%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%EC%83%9D%EC%88%99%EA%B0%9D%EC%8B%A41%EA%B0%9C_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_2%EC%9C%84.jpg" alt="생숙 객실 1개 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/16</div><div class="body">
+        <div class="ttl"><span class="cat">고시원</span><a href="https://blog.naver.com/youngplace3033/224469243049" target="_blank" rel="noopener">고시원 무인 운영, 총무 없이도 돌아갈까? 총무 월급 대신 만드는 운영 구조</a></div>
+        <div class="kws"><span class="kw first"><span class="r">AI 1번째</span>고시원무인운영</span> <span class="ai">AI 브리핑 노출 · 통합검색 2위</span></div>
+        <div class="sub">메인키워드 그대로 노출</div></div>
+        <a class="cap" href="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%EB%AC%B4%EC%9D%B8%EC%9A%B4%EC%98%81_AI%EB%B8%8C%EB%A6%AC%ED%95%91_1%EB%B2%88%EC%A7%B8.jpg" target="_blank" rel="noopener"><img src="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%EB%AC%B4%EC%9D%B8%EC%9A%B4%EC%98%81_AI%EB%B8%8C%EB%A6%AC%ED%95%91_1%EB%B2%88%EC%A7%B8.jpg" alt="고시원무인운영 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/15</div><div class="body">
+        <div class="ttl"><span class="cat h">에어비앤비</span><a href="https://blog.naver.com/youngplace3033/224469373717" target="_blank" rel="noopener">에어비앤비창업, 하던 사람들이 호스텔로 넘어가는 이유 | 실거주·내국인·230㎡</a></div>
+        <div class="kws"><span class="kw"><span class="r">4위</span>외도민 실거주</span></div>
+        <div class="sub">메인키워드 에어비앤비창업 · 세부 키워드로 노출 중</div></div>
+        <a class="cap" href="images/%EC%99%B8%EB%8F%84%EB%AF%BC%EC%8B%A4%EA%B1%B0%EC%A3%BC_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_4%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%EC%99%B8%EB%8F%84%EB%AF%BC%EC%8B%A4%EA%B1%B0%EC%A3%BC_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_4%EC%9C%84.jpg" alt="외도민 실거주 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/14</div><div class="body">
+        <div class="ttl"><span class="cat">고시원</span><a href="https://blog.naver.com/youngplace3033/224469242210" target="_blank" rel="noopener">고시원 임대업, 월세 받는 직장인 부업이 될까? 운영수익 구조를 현실적으로 봤습니다</a></div>
+        <div class="kws"><span class="kw"><span class="r">2위</span>고시원임대업</span> <span class="ai">AI 브리핑에도 인용</span></div>
+        <div class="sub">메인키워드 그대로 노출</div></div>
+        <a class="cap" href="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%EC%9E%84%EB%8C%80%EC%97%85_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_2%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%EC%9E%84%EB%8C%80%EC%97%85_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_2%EC%9C%84.jpg" alt="고시원임대업 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/13</div><div class="body">
+        <div class="ttl"><span class="cat">고시원</span><a href="https://blog.naver.com/youngplace3033/224469241580" target="_blank" rel="noopener">고시원 권리금 회수기간, 몇 년이면 돌려받을까? 산정방법부터 회수방해까지</a></div>
+        <div class="kws"><span class="kw"><span class="r">2위</span>고시원권리금회수기간</span> <span class="ai">AI 브리핑에도 인용</span></div>
+        <div class="sub">메인키워드 그대로 노출</div></div>
+        <a class="cap" href="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%EA%B6%8C%EB%A6%AC%EA%B8%88%ED%9A%8C%EC%88%98%EA%B8%B0%EA%B0%84_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_2%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%EA%B6%8C%EB%A6%AC%EA%B8%88%ED%9A%8C%EC%88%98%EA%B8%B0%EA%B0%84_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_2%EC%9C%84.jpg" alt="고시원권리금회수기간 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/11</div><div class="body">
+        <div class="ttl"><span class="cat h">호스텔</span><a href="https://blog.naver.com/youngplace3033/224469221898" target="_blank" rel="noopener">호스텔 마케팅, 외국인 손님만 기다리면 생기는 일 | 오픈 전에 정할 3가지</a></div>
+        <div class="kws"><span class="kw first"><span class="r">1위</span>호스텔마케팅</span> <span class="ai">AI 브리핑에도 인용</span></div>
+        <div class="sub">메인키워드 그대로 노출</div></div>
+        <a class="cap" href="images/%ED%98%B8%EC%8A%A4%ED%85%94%EB%A7%88%EC%BC%80%ED%8C%85_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_1%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%ED%98%B8%EC%8A%A4%ED%85%94%EB%A7%88%EC%BC%80%ED%8C%85_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_1%EC%9C%84.jpg" alt="호스텔마케팅 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/9</div><div class="body">
+        <div class="ttl"><span class="cat">쉐어하우스</span><a href="https://blog.naver.com/youngplace3033/224462288626" target="_blank" rel="noopener">쉐어하우스 창업, 원룸텔이랑 뭐가 다를까 | 같은 '방 임대'인데 갈리는 3가지</a></div>
+        <div class="kws"><span class="kw"><span class="r">4위</span>쉐어하우스창업</span></div>
+        <div class="sub">메인키워드 그대로 노출</div></div>
+        <a class="cap" href="images/%EC%89%90%EC%96%B4%ED%95%98%EC%9A%B0%EC%8A%A4%EC%B0%BD%EC%97%85_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_4%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%EC%89%90%EC%96%B4%ED%95%98%EC%9A%B0%EC%8A%A4%EC%B0%BD%EC%97%85_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_4%EC%9C%84.jpg" alt="쉐어하우스창업 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/7</div><div class="body">
+        <div class="ttl"><span class="cat h">생숙</span><a href="https://blog.naver.com/youngplace3033/224462286579" target="_blank" rel="noopener">생활형숙박시설, 객실 1개 가진 분이 11월 12일 전에 볼 것 | 신고·특례·이행강제금 3가지</a></div>
+        <div class="kws"><span class="kw first"><span class="r">1위</span>1객실특례</span> <span class="ai">AI 브리핑에도 인용</span></div>
+        <div class="sub">메인키워드 생활형숙박시설 · 세부 키워드로 노출 중</div></div>
+        <a class="cap" href="images/1%EA%B0%9D%EC%8B%A4%ED%8A%B9%EB%A1%80_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_1%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/1%EA%B0%9D%EC%8B%A4%ED%8A%B9%EB%A1%80_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_1%EC%9C%84.jpg" alt="1객실특례 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/6</div><div class="body">
+        <div class="ttl"><span class="cat">고시원</span><a href="https://blog.naver.com/youngplace3033/224462286178" target="_blank" rel="noopener">고시원 인테리어, 빈 층에 새로 지을 때 견적이 갈리는 4곳 | 벽·창문·화장실·소방</a></div>
+        <div class="kws"><span class="kw first"><span class="r">1위</span>고시원경계벽</span></div>
+        <div class="sub">메인키워드 고시원인테리어도 1페이지 9위 · 세부 키워드는 더 위에 노출</div></div>
+        <a class="cap" href="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%EA%B2%BD%EA%B3%84%EB%B2%BD_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_1%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%EA%B3%A0%EC%8B%9C%EC%9B%90%EA%B2%BD%EA%B3%84%EB%B2%BD_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_1%EC%9C%84.jpg" alt="고시원경계벽 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/4</div><div class="body">
+        <div class="ttl"><span class="cat h">호스텔</span><a href="https://blog.naver.com/youngplace3033/224462150331" target="_blank" rel="noopener">호스텔 매매, 광고엔 호스텔인데 건축물대장엔 근생인 매물 | 계약 전에 볼 서류 3장</a></div>
+        <div class="kws"><span class="kw"><span class="r">7위</span>호스텔인수</span> <span class="ai">AI 브리핑에도 인용</span></div>
+        <div class="sub">메인키워드 호스텔매매는 AI 브리핑에 인용 · 세부 키워드로 노출 중</div></div>
+        <a class="cap" href="images/%ED%98%B8%EC%8A%A4%ED%85%94%EC%9D%B8%EC%88%98_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_7%EC%9C%84.jpg" target="_blank" rel="noopener"><img src="images/%ED%98%B8%EC%8A%A4%ED%85%94%EC%9D%B8%EC%88%98_%ED%86%B5%ED%95%A9%EA%B2%80%EC%83%89_7%EC%9C%84.jpg" alt="호스텔인수 검색 결과 캡처" loading="lazy"></a></div>
+      <div class="post wc"><div class="date">11/2</div><div class="body">
+        <div class="ttl"><span class="cat">원룸텔</span><a href="https://blog.naver.com/youngplace3033/224462147926" target="_blank" rel="noopener">원룸텔 창업 컨설팅, 방을 줄였는데 월세가 더 들어온 이유</a></div>
+        <div class="kws"><span class="kw first"><span class="r">AI 1번째</span>원룸텔창업컨설팅</span> <span class="ai">AI 브리핑 노출 · 통합검색 2위</span></div>
+        <div class="sub">메인키워드 그대로 노출</div></div>
+        <a class="cap" href="images/%EC%9B%90%EB%A3%B8%ED%85%94%EC%B0%BD%EC%97%85%EC%BB%A8%EC%84%A4%ED%8C%85_AI%EB%B8%8C%EB%A6%AC%ED%95%91_1%EB%B2%88%EC%A7%B8.jpg" target="_blank" rel="noopener"><img src="images/%EC%9B%90%EB%A3%B8%ED%85%94%EC%B0%BD%EC%97%85%EC%BB%A8%EC%84%A4%ED%8C%85_AI%EB%B8%8C%EB%A6%AC%ED%95%91_1%EB%B2%88%EC%A7%B8.jpg" alt="원룸텔창업컨설팅 검색 결과 캡처" loading="lazy"></a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>함께 볼 내용</h2>
+    <div class="two">
+      <div class="box">
+        <h3>11월 눈에 띄는 변화</h3>
+        <ul>
+          <li>11월 발행 글 <b>16</b>편 모두 검색 1페이지 노출</li>
+          <li>네이버 <strong>AI 브리핑</strong>에 젊은공간 글 9편이 인용됨 (원룸텔창업컨설팅·고시원무인운영은 첫 번째 카드)</li>
+          <li>세부 키워드 1위: 고시원경계벽 · 1객실특례 · 호스텔마케팅</li>
+          <li>큰 키워드 1페이지 진입: 생활형숙박시설 <b>12위</b>, 호스텔용도변경비용 <b>10위</b>(10월 글, AI 브리핑에도 인용)</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>12월 계획 · 큰 키워드 끌어올리기</h3>
+        <ul>
+          <li>1페이지에 들어온 큰 키워드를 상위로 올립니다: 생활형숙박시설 · 고시원인테리어 · 호스텔운영 · 호스텔창업조건</li>
+          <li>공략 대상: 호스텔창업 · 호스텔창업비용 · 숙박업허가 · 고시원창업비용</li>
+          <li>같은 주제 글끼리 내부 링크를 묶어 주제 전문성을 쌓습니다</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>11월 발행 글 전체 링크</h2>
+    <div class="box">
+      <ol class="links">
+        <li><span class="d">11/27</span><a href="https://blog.naver.com/youngplace3033/224469506535" target="_blank" rel="noopener">고시원평수, 한 층 몇 평이면 방이 몇 개 나올까 | 151평 넘으면 생기는 일</a></li>
+        <li><span class="d">11/25</span><a href="https://blog.naver.com/youngplace3033/224469503785" target="_blank" rel="noopener">직장인부업, 고시원으로 시작하면 회사·세금·건보료에서 생기는 일 | 연 2천만 원 기준</a></li>
+        <li><span class="d">11/23</span><a href="https://blog.naver.com/youngplace3033/224469501757" target="_blank" rel="noopener">호스텔창업조건, 학교 옆 건물이면 생기는 일 | 50m·200m·도로 8m</a></li>
+        <li><span class="d">11/21</span><a href="https://blog.naver.com/youngplace3033/224469500539" target="_blank" rel="noopener">호스텔운영, 사람 없이 돌리면 남는 일 4가지 | 무인이라도 비울 수 없는 자리</a></li>
+        <li><span class="d">11/19</span><a href="https://blog.naver.com/youngplace3033/224469496180" target="_blank" rel="noopener">호스텔창업, 지금 시작해도 늦지 않았을까 | 2026년 수요와 경쟁</a></li>
+        <li><span class="d">11/18</span><a href="https://blog.naver.com/youngplace3033/224469244920" target="_blank" rel="noopener">생활형숙박시설, 객실 1개 소유자가 놓치는 합법 운영 3가지 | 2026년에 바뀐 것</a></li>
+        <li><span class="d">11/16</span><a href="https://blog.naver.com/youngplace3033/224469243049" target="_blank" rel="noopener">고시원 무인 운영, 총무 없이도 돌아갈까? 총무 월급 대신 만드는 운영 구조</a></li>
+        <li><span class="d">11/15</span><a href="https://blog.naver.com/youngplace3033/224469373717" target="_blank" rel="noopener">에어비앤비창업, 하던 사람들이 호스텔로 넘어가는 이유 | 실거주·내국인·230㎡</a></li>
+        <li><span class="d">11/14</span><a href="https://blog.naver.com/youngplace3033/224469242210" target="_blank" rel="noopener">고시원 임대업, 월세 받는 직장인 부업이 될까? 운영수익 구조를 현실적으로 봤습니다</a></li>
+        <li><span class="d">11/13</span><a href="https://blog.naver.com/youngplace3033/224469241580" target="_blank" rel="noopener">고시원 권리금 회수기간, 몇 년이면 돌려받을까? 산정방법부터 회수방해까지</a></li>
+        <li><span class="d">11/11</span><a href="https://blog.naver.com/youngplace3033/224469221898" target="_blank" rel="noopener">호스텔 마케팅, 외국인 손님만 기다리면 생기는 일 | 오픈 전에 정할 3가지</a></li>
+        <li><span class="d">11/9</span><a href="https://blog.naver.com/youngplace3033/224462288626" target="_blank" rel="noopener">쉐어하우스 창업, 원룸텔이랑 뭐가 다를까 | 같은 '방 임대'인데 갈리는 3가지</a></li>
+        <li><span class="d">11/7</span><a href="https://blog.naver.com/youngplace3033/224462286579" target="_blank" rel="noopener">생활형숙박시설, 객실 1개 가진 분이 11월 12일 전에 볼 것 | 신고·특례·이행강제금 3가지</a></li>
+        <li><span class="d">11/6</span><a href="https://blog.naver.com/youngplace3033/224462286178" target="_blank" rel="noopener">고시원 인테리어, 빈 층에 새로 지을 때 견적이 갈리는 4곳 | 벽·창문·화장실·소방</a></li>
+        <li><span class="d">11/4</span><a href="https://blog.naver.com/youngplace3033/224462150331" target="_blank" rel="noopener">호스텔 매매, 광고엔 호스텔인데 건축물대장엔 근생인 매물 | 계약 전에 볼 서류 3장</a></li>
+        <li><span class="d">11/2</span><a href="https://blog.naver.com/youngplace3033/224462147926" target="_blank" rel="noopener">원룸텔 창업 컨설팅, 방을 줄였는데 월세가 더 들어온 이유</a></li>
+      </ol>
+    </div>
+    <p class="note">검색 순위는 측정 시각·기기·위치에 따라 달라질 수 있습니다. 지난달 리포트: <a href="https://youngspace2015.github.io/blog-report/2026-10/" target="_blank" rel="noopener">2026년 10월</a></p>
+  </section>
+</div>
+
+</body>
+</html>
